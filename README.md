@@ -1,93 +1,91 @@
 <p align="center">
-  <img src="banner.png" alt="Long Tags – Made by S1paQ" width="100%">
+  <img src="banner.png" alt="Long Tags by S1paQ" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.0.0-5865f2?style=for-the-badge" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Version-1.2.0-5865f2?style=for-the-badge" alt="Version 1.2.0">
   <img src="https://img.shields.io/badge/Endcord-Plugin-23a55a?style=for-the-badge" alt="Endcord Plugin">
   <img src="https://img.shields.io/badge/Made%20by-S1paQ-f0b232?style=for-the-badge" alt="Made by S1paQ">
 </p>
 
-<h3 align="center">Dein eigenes Tag hinter deinem Namen, wie OFFIZIELL oder BOT.</h3>
+<h3 align="center">Your own tag behind your name, just like OFFICIAL or BOT.</h3>
 
 ---
 
-## Was ist Long Tags?
+## What is Long Tags?
 
-Discord zeigt bei offiziellen Accounts und Bots ein breites Tag direkt hinter dem Namen. Mit **Long Tags** baust du dir so ein Tag selbst: eigener Text, eigene Farben, Outline und ein Icon davor.
+Discord shows a wide tag right behind the name of official accounts and bots. **Long Tags** lets you build one yourself: your own text and colors, an optional outline and an icon in front.
 
-Jeder trägt nur **sein eigenes** Tag. Alle Endcord-Nutzer mit Long Tags sehen die Tags der anderen, normale Discord-Nutzer sehen nichts davon.
+You can only wear **your own** tag. Every Endcord user with Long Tags sees the tags of the others. Regular Discord users see nothing.
 
 <p align="center">
-  <img src="chat.png" alt="Long Tags im Chat" width="90%">
+  <img src="chat.png" alt="Long Tags in the chat" width="90%">
 </p>
 
 ## Installation
 
-1. Endcord öffnen und zu **Einstellungen > Endcord > Plugins** gehen.
-2. Auf **Installieren** tippen und diesen Link einfügen:
+1. Open Endcord and go to **Settings > Endcord > Plugins**.
+2. Tap **Install** and paste this link:
 
    ```
    https://raw.githubusercontent.com/s1paqcode/Long-Tags/main/
    ```
 
-3. Den Hinweis zu Community-Plugins bestätigen und das Plugin einschalten.
-4. In einem beliebigen Chat **`/long-tag`** eingeben.
+3. Confirm the community plugin notice and enable the plugin.
+4. Type **`/long-tag`** in any chat.
 
-## Das Menü
+## The menu
 
 <p align="center">
-  <img src="menu.png" alt="Meine Tags und Editor" width="100%">
+  <img src="menu.png" alt="My tags and editor" width="100%">
 </p>
 
-| Bereich | Was du dort machst |
+| Tab | What it does |
 |---|---|
-| **Meine** | Alle deine gespeicherten Tags. Antippen = anlegen, nochmal antippen = ablegen. Bearbeiten und Löschen direkt in der Liste. |
-| **Vorlagen** | 12 fertige Tags wie OFFIZIELL, BOT, APP, OWNER, ADMIN, MOD, SUPPORT, DEV, PARTNER und VIP. Direkt tragen oder als Startpunkt anpassen. |
-| **Editor** | Eigenes Tag bauen, mit Live-Vorschau wie im echten Chat und im Profil. |
-| **Status** | Verbindung zur Cloud, wie viele Endcord-Nutzer gerade ein Tag tragen, und ob alle Funktionen laufen. |
+| **Mine** | All your saved tags. Tap to equip, tap again to unequip. Edit and delete right from the list. |
+| **Presets** | 12 ready-made tags: OFFICIAL, BOT, APP, SYSTEM, OWNER, ADMIN, MOD, SUPPORT, DEV, PARTNER, VIP and ENDCORD. Equip them directly or customize them. |
+| **Editor** | Build your own tag with a live preview of the chat and your profile. |
+| **Status** | Connection, how many Endcord users wear a tag, your backup key and whether every feature is running. |
 
-## Der Editor
+## The editor
 
-- **Text** bis 20 Zeichen, auf Wunsch mit einem Tipp in Großbuchstaben
-- **Hintergrundfarbe** und **Textfarbe**: 24 Farbfelder oder eigener Hex-Code
-- **Outline** an oder aus, mit eigener Outline-Farbe
-- **Icon vor dem Text**, vier Möglichkeiten:
-  - **Kein** Icon
-  - **Haken** wie beim OFFIZIELL-Tag
-  - **Bibliothek** mit über 150 Icons und Suche, automatisch in deiner Textfarbe
-  - **Eigenes** Bild aus der Galerie oder per Link
-- **Vorschau-Box**, die sich bei jeder Änderung sofort mitändert
+- **Text** up to 20 characters, one tap to make it uppercase
+- **Background** and **text color**: 24 swatches or any hex code
+- **Outline** on or off, with its own color
+- **Icon before the text**, four options:
+  - **None**
+  - **Check** like the OFFICIAL tag
+  - **Library** with 300 icons and search, automatically tinted in your text color
+  - **Image** from your gallery or a link
+- **Preview box** that updates with every change
 
-## Wo die Tags erscheinen
+## Where tags show up
 
-| Ort | Anzeige |
+| Place | Display |
 |---|---|
-| Chat | Tag direkt hinter dem Namen, mit Discords eigenem Tag-Stil |
-| Mitglieder- und Freundeslisten | Komplettes Tag mit Icon und Outline |
-| Menü und Vorschau | Komplettes Tag mit Icon und Outline |
+| Chat | Right behind the name, in Discord's own tag style |
+| Member and friend lists | Full tag with outline |
+| Profiles | Full tag next to the name |
+| Menu and preview | Full tag with outline |
 
-## Gut zu wissen
+## Good to know
 
-- Im Chat nutzt Long Tags die Tag-Anzeige von Discord selbst. Dort zeigt Discord **keine Outline**, und ein Icon aus der Bibliothek oder ein eigenes Bild steht **direkt vor** dem Tag statt darin.
-- Neue Tags anderer Nutzer werden etwa alle 90 Sekunden geladen. Unter **Status > Jetzt synchronisieren** geht es sofort.
-- Deine Tags liegen zusätzlich in der Cloud. Auf einem neuen Handy sind sie nach der Installation wieder da.
+- In the chat, Long Tags uses Discord's own tag. Discord does not draw **outlines** there, and icons from the library or your own image appear **right before** the tag instead of inside it. The check mark sits inside.
+- New tags from other users load about every 90 seconds. **Status > Sync now** loads them instantly.
+- Your tag slot is tied to your device. Copy your **backup key** in Status and keep it private. After reinstalling or on a new phone, paste it there to get your tags back.
 
-## Datenschutz und Speicher
+## Privacy
 
-Long Tags speichert in der Firebase-Datenbank **s1paq-cloud** nur das, was für die Anzeige nötig ist:
+Long Tags runs on its own server that only stores what is needed to show the tags:
 
-| Pfad | Inhalt |
+| Path | Content |
 |---|---|
-| `apps/long-tags/tags/<Discord-ID>` | Das Tag, das du gerade trägst |
-| `apps/long-tags/icons/<Discord-ID>` | Dein eigenes Icon, falls du eins hochgeladen hast |
-| `apps/long-tags/nutzer/<Discord-ID>/gespeichert` | Deine gespeicherten Tags |
-| `apps/long-tags/nutzer/<Discord-ID>/aktiv` | Welches Tag du gerade trägst |
+| `tags/<discord id>` | The tag you currently wear |
+| `icons/<discord id>` | Your own image, if you uploaded one |
+| `users/<id>/saved` | Your saved tags, only readable by you |
 
-Kein Token, keine Nachrichten, keine Passwörter.
+No token, no messages, no passwords. Server rules make sure everyone can only change their own tag.
 
 ## Credits
 
-Entwickelt von **S1paQ**. Icons: [Lucide](https://lucide.dev) (ISC-Lizenz).
-
-Fehler und Wünsche gerne als [Issue](https://github.com/s1paqcode/Long-Tags/issues) melden.
+Made by **S1paQ**. Icons: [Lucide](https://lucide.dev) (ISC license). Bugs and ideas are welcome as an [issue](https://github.com/s1paqcode/Long-Tags/issues).

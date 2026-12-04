@@ -1,7 +1,12 @@
 {
   "name": "Long Tags",
-  "description": "Eigene lange Tags hinter deinem Namen, wie OFFIZIELL oder BOT. Mit Editor, Vorlagen, Icon-Bibliothek und eigenen Bildern. Sichtbar für alle Endcord-Nutzer mit Long Tags. Öffnen mit /long-tag.",
-  "authors": [{ "name": "S1paQ", "id": "0" }],
+  "description": "Your own long tag behind your name, like OFFICIAL or BOT. Editor with live preview, presets, 300 icons and custom images. Visible to every Endcord user with Long Tags. Open with /long-tag.",
+  "authors": [
+    {
+      "name": "S1paQ",
+      "id": "0"
+    }
+  ],
   "main": "index.js",
-  "hash": "1"
+  "hash": "2"
 }
