@@ -30,7 +30,7 @@
      */
 
     var NAME = "Long Tags";
-    var VERSION = "1.2.0";
+    var VERSION = "1.2.1";
 
     // Public project address of the Long Tags server. Firebase web keys are meant to be
     // public, the database rules protect the data.
@@ -485,7 +485,7 @@
     var imgLoading = {};
     var SYNC = { ok: false, text: "not connected yet", last: 0, users: 0 };
     var DIAG = {};
-    var PROFILE = { candidates: [], hits: {} };
+    var PROFILE = { candidates: [], hits: {}, seen: {} };
 
     function loadLocal() {
         try { SAVED = S.saved ? clone(S.saved) : {}; } catch (e) { SAVED = {}; }
@@ -847,7 +847,32 @@
         return null;
     }
 
-    // Finds the text element with the name and puts the tag right behind it
+    function typeName(t) {
+        if (!t) return "";
+        if (typeof t === "string") return t;
+        return t.displayName || t.name || (t.type && t.type !== t ? typeName(t.type) : "") || (t.render ? typeName(t.render) : "") || "";
+    }
+
+    var NAME_EL = /(DisplayName|Username|Nickname|UserName|ProfileName|NameWith|^Name$)/;
+    var NOT_NAME = /(Edit|Style|Button|Switch|Sheet|Plate|Tile|Input|Field|Form|Icon|Pronoun|Activity)/;
+
+    function wrapTag(node, tag, ownerId) {
+        return h(View, { key: "long-tag-profile", style: { flexDirection: "row", alignItems: "center", flexWrap: "wrap" } },
+            node, h(TagView, { tag: tag, ownerId: ownerId, scale: 1.2 }));
+    }
+
+    // Short outline of a rendered tree, shown in Status for bug reports
+    function outline(node, depth, out) {
+        if (out.length > 45 || depth > 7 || !node) return out;
+        if (Array.isArray(node)) { node.forEach(function (n) { outline(n, depth, out); }); return out; }
+        if (typeof node === "string") { out.push("'" + node.slice(0, 18) + "'"); return out; }
+        if (!React.isValidElement(node)) return out;
+        out.push(new Array(depth + 1).join(".") + (typeName(node.type) || "?"));
+        outline(node.props ? node.props.children : null, depth + 1, out);
+        return out;
+    }
+
+    // Finds the element with the name and puts the tag right behind it
     function injectAfterName(node, names, tag, ownerId, depth) {
         if (!node || depth > 14) return null;
         if (Array.isArray(node)) {
@@ -860,10 +885,9 @@
         if (!React.isValidElement(node)) return null;
         if (node.key === "long-tag-profile") return null;
         var t = textOf(node);
-        if (t !== null && names.indexOf(t.trim()) !== -1) {
-            return h(View, { key: "long-tag-profile", style: { flexDirection: "row", alignItems: "center", flexWrap: "wrap" } },
-                node, h(TagView, { tag: tag, ownerId: ownerId, scale: 1.2 }));
-        }
+        if (t !== null && names.indexOf(t.trim()) !== -1) return wrapTag(node, tag, ownerId);
+        var tn = typeName(node.type);
+        if (tn && NAME_EL.test(tn) && !NOT_NAME.test(tn)) return wrapTag(node, tag, ownerId);
         var kids = node.props ? node.props.children : null;
         if (kids === null || kids === undefined || typeof kids === "string") return null;
         var nk = injectAfterName(kids, names, tag, ownerId, depth + 1);
@@ -892,28 +916,35 @@
             var entry = { file: fp, patched: 0 };
             PROFILE.candidates.push(entry);
             if (!ex || typeof ex !== "object") return;
+            function after(obj, key, label) {
+                unpatches.push(patcher.after(key, obj, function (args, res) {
+                    try {
+                        var p = args && args[0];
+                        var uid = propUserId(p);
+                        if (!PROFILE.seen[fp]) {
+                            PROFILE.seen[fp] = (label ? label + " | " : "") + "props: " + (p && typeof p === "object" ? Object.keys(p).slice(0, 12).join(", ") : "-") +
+                                (uid ? "" : " | no user id") + "\n" + outline(res, 0, []).join("\n");
+                            setTimeout(changed, 0);
+                        }
+                        if (!uid || !res) return;
+                        var tag = tagFor(uid);
+                        if (!tag || hasTag(res, 0)) return;
+                        var out = injectAfterName(res, namesOf(uid, p), tag, uid, 0);
+                        if (out) {
+                            if (!PROFILE.hits[fp]) { PROFILE.hits[fp] = true; diag("profile", true, "shown via " + fp.split("/").pop()); setTimeout(changed, 0); }
+                            return out;
+                        }
+                    } catch (e) { }
+                }));
+                entry.patched++;
+                count++;
+            }
             Object.keys(ex).forEach(function (name) {
                 var fn = ex[name];
-                if (typeof fn !== "function" || (fn.prototype && fn.prototype.render)) return;
                 try {
-                    unpatches.push(patcher.after(name, ex, function (args, res) {
-                        try {
-                            var p = args && args[0];
-                            var uid = propUserId(p);
-                            if (!uid || !res) return;
-                            var tag = tagFor(uid);
-                            if (!tag || hasTag(res, 0)) return;
-                            var names = namesOf(uid, p);
-                            if (!names.length) return;
-                            var out = injectAfterName(res, names, tag, uid, 0);
-                            if (out) {
-                                if (!PROFILE.hits[fp]) { PROFILE.hits[fp] = true; diag("profile", true, "shown via " + fp.split("/").pop()); }
-                                return out;
-                            }
-                        } catch (e) { }
-                    }));
-                    entry.patched++;
-                    count++;
+                    if (typeof fn === "function" && !(fn.prototype && fn.prototype.render)) after(ex, name, name);
+                    else if (fn && typeof fn === "object" && typeof fn.type === "function") after(fn, "type", name + " (memo)");
+                    else if (fn && typeof fn === "object" && typeof fn.render === "function") after(fn, "render", name + " (ref)");
                 } catch (e) { }
             });
         });
@@ -1285,8 +1316,12 @@
                     h(Text, { style: { color: C.brand, fontWeight: "700", fontSize: 12 } }, showFiles[0] ? "Hide profile details" : "Show profile details (for bug reports)")),
                 showFiles[0] ? h(View, { style: { marginTop: 6 } },
                     PROFILE.candidates.length ? PROFILE.candidates.map(function (c) {
-                        return h(Text, { key: c.file, style: { color: PROFILE.hits[c.file] ? C.green : C.faint, fontSize: 10, fontFamily: "monospace" } },
-                            (PROFILE.hits[c.file] ? "HIT " : c.patched ? "ok  " : "--  ") + c.file);
+                        return h(View, { key: c.file },
+                            h(Text, { style: { color: PROFILE.hits[c.file] ? C.green : PROFILE.seen[c.file] ? C.text : C.faint, fontSize: 10, fontFamily: "monospace" } },
+                                (PROFILE.hits[c.file] ? "HIT " : PROFILE.seen[c.file] ? "RUN " : c.patched ? "ok  " : "--  ") + c.file),
+                            PROFILE.seen[c.file] && /PrimaryInfo|Name|DiscordTag|Header/.test(c.file)
+                                ? h(Text, { style: { color: C.muted, fontSize: 9, fontFamily: "monospace", marginLeft: 10, marginBottom: 6 } }, PROFILE.seen[c.file])
+                                : null);
                     }) : h(Text, { style: { color: C.faint, fontSize: 11 } }, "No profile parts found.")) : null),
             h(Text, { style: { color: C.faint, fontSize: 11, textAlign: "center", marginBottom: 12 } }, NAME + " " + VERSION + " · Made by S1paQ"));
     }

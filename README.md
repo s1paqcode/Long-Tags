@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.2.0-5865f2?style=for-the-badge" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/Version-1.2.1-5865f2?style=for-the-badge" alt="Version 1.2.1">
   <img src="https://img.shields.io/badge/Endcord-Plugin-23a55a?style=for-the-badge" alt="Endcord Plugin">
   <img src="https://img.shields.io/badge/Made%20by-S1paQ-f0b232?style=for-the-badge" alt="Made by S1paQ">
 </p>
