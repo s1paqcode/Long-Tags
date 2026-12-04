@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="Long Tags by S1paQ" width="100%">
+  <img src="https://raw.githubusercontent.com/s1paqcode/Long-Tags/main/banner.png" alt="Long Tags by S1paQ" width="100%">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@ Discord shows a wide tag right behind the name of official accounts and bots. **
 You can only wear **your own** tag. Every Endcord user with Long Tags sees the tags of the others. Regular Discord users see nothing.
 
 <p align="center">
-  <img src="chat.png" alt="Long Tags in the chat" width="90%">
+  <img src="https://raw.githubusercontent.com/s1paqcode/Long-Tags/main/chat.png" alt="Long Tags in the chat" width="90%">
 </p>
 
 ## Installation
@@ -37,7 +37,7 @@ You can only wear **your own** tag. Every Endcord user with Long Tags sees the t
 ## The menu
 
 <p align="center">
-  <img src="menu.png" alt="My tags and editor" width="100%">
+  <img src="https://raw.githubusercontent.com/s1paqcode/Long-Tags/main/menu.png" alt="My tags and editor" width="100%">
 </p>
 
 | Tab | What it does |
